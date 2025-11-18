@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
-import 'drill_payment.dart';
+import '../assesmen/assesmen.dart';
+import 'drill_payment_method.dart';
 
 class DrillPage extends StatefulWidget {
   const DrillPage({super.key});
@@ -8,7 +9,8 @@ class DrillPage extends StatefulWidget {
   State<DrillPage> createState() => _DrillPageState();
 }
 
-class _DrillPageState extends State<DrillPage> with SingleTickerProviderStateMixin {
+class _DrillPageState extends State<DrillPage>
+    with SingleTickerProviderStateMixin {
   late TabController _tabController;
 
   @override
@@ -45,13 +47,19 @@ class _DrillPageState extends State<DrillPage> with SingleTickerProviderStateMix
       body: TabBarView(
         controller: _tabController,
         children: [
-          _buildDrillTab(context),
-          const Center(child: Text('Halaman Asesmen')),
-          const Center(child: Text('Halaman Uji Kompetensi')),
+          _buildDrillTab(context),    // TAB 1
+          const AssessmentPage(),     // TAB 2 (SUDAH DIISI)
+          const Center(               // TAB 3
+            child: Text('Halaman Uji Kompetensi'),
+          ),
         ],
       ),
     );
   }
+
+  // ================================
+  //    DRILL TAB (TAB PERTAMA)
+  // ================================
 
   Widget _buildDrillTab(BuildContext context) {
     return SingleChildScrollView(
@@ -59,6 +67,7 @@ class _DrillPageState extends State<DrillPage> with SingleTickerProviderStateMix
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
+          // Tentang Drill Box
           Container(
             decoration: BoxDecoration(
               color: const Color(0xFFE3F2FD),
@@ -68,10 +77,15 @@ class _DrillPageState extends State<DrillPage> with SingleTickerProviderStateMix
             child: const Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                Text('Tentang Drill', style: TextStyle(fontWeight: FontWeight.bold, fontSize: 14)),
+                Text('Tentang Drill',
+                    style:
+                    TextStyle(fontWeight: FontWeight.bold, fontSize: 14)),
                 SizedBox(height: 6),
                 Text(
-                  'Drill bertujuan untuk memastikan karyawan dapat bekerja dengan efisien, aman, dan efektif dalam situasi nyata. Berikut adalah beberapa karakteristik dan tujuan drill dalam dunia kerja.',
+                  'Drill bertujuan untuk memastikan karyawan dapat bekerja '
+                      'dengan efisien, aman, dan efektif dalam situasi nyata. '
+                      'Berikut adalah beberapa karakteristik dan tujuan drill '
+                      'dalam dunia kerja.',
                   style: TextStyle(fontSize: 13, color: Colors.black87),
                 ),
               ],
@@ -79,14 +93,17 @@ class _DrillPageState extends State<DrillPage> with SingleTickerProviderStateMix
           ),
           const SizedBox(height: 20),
 
-          const Text('Ditugaskan', style: TextStyle(fontWeight: FontWeight.bold, fontSize: 14)),
+          // Ditugaskan
+          const Text('Ditugaskan',
+              style: TextStyle(fontWeight: FontWeight.bold, fontSize: 14)),
           const SizedBox(height: 8),
 
           GestureDetector(
             onTap: () {
               Navigator.push(
                 context,
-                MaterialPageRoute(builder: (context) => const DrillPaymentPage()),
+                MaterialPageRoute(
+                    builder: (context) => const DrillPaymentMethodPage()),
               );
             },
             child: _buildTaskCard(
@@ -100,7 +117,9 @@ class _DrillPageState extends State<DrillPage> with SingleTickerProviderStateMix
 
           const SizedBox(height: 20),
 
-          const Text('Selesai Mengerjakan', style: TextStyle(fontWeight: FontWeight.bold, fontSize: 14)),
+          // Selesai Mengerjakan
+          const Text('Selesai Mengerjakan',
+              style: TextStyle(fontWeight: FontWeight.bold, fontSize: 14)),
           const SizedBox(height: 8),
 
           _buildTaskCard(
@@ -115,6 +134,10 @@ class _DrillPageState extends State<DrillPage> with SingleTickerProviderStateMix
     );
   }
 
+  // ================================
+  //     COMPONENT CARD DRILL
+  // ================================
+
   Widget _buildTaskCard({
     required String title,
     required String subtitle,
@@ -127,7 +150,11 @@ class _DrillPageState extends State<DrillPage> with SingleTickerProviderStateMix
         color: Colors.white,
         borderRadius: BorderRadius.circular(8),
         boxShadow: [
-          BoxShadow(color: Colors.black12.withOpacity(0.05), blurRadius: 5, offset: const Offset(0, 2)),
+          BoxShadow(
+            color: Colors.black12.withOpacity(0.05),
+            blurRadius: 5,
+            offset: const Offset(0, 2),
+          ),
         ],
       ),
       padding: const EdgeInsets.all(12),
@@ -135,16 +162,25 @@ class _DrillPageState extends State<DrillPage> with SingleTickerProviderStateMix
         children: [
           Icon(icon, size: 32, color: Colors.redAccent),
           const SizedBox(width: 12),
+
+          // Title & Subtitle
           Expanded(
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                Text(title, style: const TextStyle(fontWeight: FontWeight.bold, fontSize: 14)),
+                Text(title,
+                    style: const TextStyle(
+                        fontWeight: FontWeight.bold, fontSize: 14)),
                 const SizedBox(height: 4),
-                Text(subtitle, style: TextStyle(color: subtitleColor, fontSize: 12)),
+                Text(
+                  subtitle,
+                  style: TextStyle(color: subtitleColor, fontSize: 12),
+                ),
               ],
             ),
           ),
+
+          // Checkmark jika selesai
           if (showCheck)
             const Icon(Icons.check_circle, color: Colors.green, size: 24),
         ],
