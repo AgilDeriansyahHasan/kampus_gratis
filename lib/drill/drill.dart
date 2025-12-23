@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import '../assesmen/assesmen.dart';
-import 'drill_payment_method.dart';
+import 'drill_payment.dart';
+import '../uji_kompetensi/uji_kompetensi.dart'; // <<< IMPORT HALAMAN BARU
 
 class DrillPage extends StatefulWidget {
   const DrillPage({super.key});
@@ -28,7 +29,7 @@ class _DrillPageState extends State<DrillPage>
         elevation: 0,
         leading: IconButton(
           icon: const Icon(Icons.arrow_back, color: Colors.white),
-          onPressed: () {},
+          onPressed: () => Navigator.pop(context), // <<< FIXED BACK BUTTON
         ),
         title: const Text(
           'Drill, Asesmen, Uji Kompetensi',
@@ -47,19 +48,13 @@ class _DrillPageState extends State<DrillPage>
       body: TabBarView(
         controller: _tabController,
         children: [
-          _buildDrillTab(context),    // TAB 1
-          const AssessmentPage(),     // TAB 2 (SUDAH DIISI)
-          const Center(               // TAB 3
-            child: Text('Halaman Uji Kompetensi'),
-          ),
+          _buildDrillTab(context),
+          const AssessmentPage(),
+          const DaftarUjiKompetensiPage(), // <<< SUDAH NGELINK KE HALAMAN BARU
         ],
       ),
     );
   }
-
-  // ================================
-  //    DRILL TAB (TAB PERTAMA)
-  // ================================
 
   Widget _buildDrillTab(BuildContext context) {
     return SingleChildScrollView(
@@ -67,7 +62,6 @@ class _DrillPageState extends State<DrillPage>
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          // Tentang Drill Box
           Container(
             decoration: BoxDecoration(
               color: const Color(0xFFE3F2FD),
@@ -78,14 +72,11 @@ class _DrillPageState extends State<DrillPage>
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 Text('Tentang Drill',
-                    style:
-                    TextStyle(fontWeight: FontWeight.bold, fontSize: 14)),
+                    style: TextStyle(fontWeight: FontWeight.bold, fontSize: 14)),
                 SizedBox(height: 6),
                 Text(
                   'Drill bertujuan untuk memastikan karyawan dapat bekerja '
-                      'dengan efisien, aman, dan efektif dalam situasi nyata. '
-                      'Berikut adalah beberapa karakteristik dan tujuan drill '
-                      'dalam dunia kerja.',
+                      'dengan efisien, aman, dan efektif dalam situasi nyata.',
                   style: TextStyle(fontSize: 13, color: Colors.black87),
                 ),
               ],
@@ -93,7 +84,6 @@ class _DrillPageState extends State<DrillPage>
           ),
           const SizedBox(height: 20),
 
-          // Ditugaskan
           const Text('Ditugaskan',
               style: TextStyle(fontWeight: FontWeight.bold, fontSize: 14)),
           const SizedBox(height: 8),
@@ -103,7 +93,8 @@ class _DrillPageState extends State<DrillPage>
               Navigator.push(
                 context,
                 MaterialPageRoute(
-                    builder: (context) => const DrillPaymentMethodPage()),
+                  builder: (context) => const DrillPaymentPage(),
+                ),
               );
             },
             child: _buildTaskCard(
@@ -117,7 +108,6 @@ class _DrillPageState extends State<DrillPage>
 
           const SizedBox(height: 20),
 
-          // Selesai Mengerjakan
           const Text('Selesai Mengerjakan',
               style: TextStyle(fontWeight: FontWeight.bold, fontSize: 14)),
           const SizedBox(height: 8),
@@ -133,10 +123,6 @@ class _DrillPageState extends State<DrillPage>
       ),
     );
   }
-
-  // ================================
-  //     COMPONENT CARD DRILL
-  // ================================
 
   Widget _buildTaskCard({
     required String title,
@@ -162,8 +148,6 @@ class _DrillPageState extends State<DrillPage>
         children: [
           Icon(icon, size: 32, color: Colors.redAccent),
           const SizedBox(width: 12),
-
-          // Title & Subtitle
           Expanded(
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
@@ -172,15 +156,10 @@ class _DrillPageState extends State<DrillPage>
                     style: const TextStyle(
                         fontWeight: FontWeight.bold, fontSize: 14)),
                 const SizedBox(height: 4),
-                Text(
-                  subtitle,
-                  style: TextStyle(color: subtitleColor, fontSize: 12),
-                ),
+                Text(subtitle, style: TextStyle(color: subtitleColor, fontSize: 12)),
               ],
             ),
           ),
-
-          // Checkmark jika selesai
           if (showCheck)
             const Icon(Icons.check_circle, color: Colors.green, size: 24),
         ],
